@@ -1,21 +1,21 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-struct node {
+typedef struct node {
     int data;
     struct node *left;
     struct node *right;
-};
+} Node;
 
-struct node* createNode(int val) {
-    struct node *newnode = (struct node*)malloc(sizeof(struct node));
+Node* createNode(int val) {
+    Node *newnode = (Node*)malloc(sizeof(Node));
     newnode->data = val;
     newnode->left = NULL;
     newnode->right = NULL;
     return newnode;
 }
 
-struct node* insert(struct node *root, int val) {
+Node* insert(Node *root, int val) {
     if (root == NULL)
         return createNode(val);
     if (val < root->data)
@@ -25,7 +25,7 @@ struct node* insert(struct node *root, int val) {
     return root;
 }
 
-void inorder(struct node *root) {
+void inorder(Node *root) {
     if (root != NULL) {
         inorder(root->left);
         printf("%d ", root->data);
@@ -33,7 +33,7 @@ void inorder(struct node *root) {
     }
 }
 
-void preorder(struct node *root) {
+void preorder(Node *root) {
     if (root != NULL) {
         printf("%d ", root->data);
         preorder(root->left);
@@ -41,7 +41,7 @@ void preorder(struct node *root) {
     }
 }
 
-void postorder(struct node *root) {
+void postorder(Node *root) {
     if (root != NULL) {
         postorder(root->left);
         postorder(root->right);
@@ -50,7 +50,7 @@ void postorder(struct node *root) {
 }
 
 int main() {
-    struct node *root = NULL;
+    Node *root = NULL;
     int ch, n, i, val;
 
     while (1) {
